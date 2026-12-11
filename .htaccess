@@ -1,0 +1,8 @@
+Options -Indexes
+<FilesMatch "^(config\.php|\.env|composer\.(json|lock)|README\.md)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(app|storage)/ - [F,L,NC]
+</IfModule>
